@@ -8,6 +8,10 @@ public class Money {
         this.amount = amount;
     }
 
+    public int calculateLottoCount() {
+        return amount / 1000;
+    }
+
     private void validateAmount(int amount) {
         validateMinimumAmount(amount);
         validateUnit(amount);
