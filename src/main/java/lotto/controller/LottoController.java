@@ -10,9 +10,9 @@ import lotto.domain.LottoTicket;
 import lotto.domain.Money;
 import lotto.util.RandomNumbersGenerator;
 
-public class GameController {
+public class LottoController {
 
-    public GameController() {
+    public LottoController() {
     }
 
     public void run() {
