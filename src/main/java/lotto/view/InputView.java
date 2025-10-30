@@ -4,9 +4,11 @@ import static camp.nextstep.edu.missionutils.Console.readLine;
 
 public class InputView {
 
-    public static String readPurchaseAmount() {
+    public static int readPurchaseMoney() {
         System.out.println("구입금액을 입력해 주세요.");
-        return readLine();
+        String input = readLine();
+        int amount = parseAmount(input);
+        return amount;
     }
 
     public static String readWinningNumbers() {
@@ -17,5 +19,9 @@ public class InputView {
     public static String readBonusNumber() {
         System.out.println("보너스 번호를 입력해 주세요.");
         return readLine();
+    }
+
+    private static int parseAmount(String input) {
+        return Integer.parseInt(input);
     }
 }
