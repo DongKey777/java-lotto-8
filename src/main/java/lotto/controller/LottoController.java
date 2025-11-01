@@ -1,12 +1,15 @@
 package lotto.controller;
 
+import static lotto.view.InputView.readBonusNumber;
 import static lotto.view.InputView.readPurchaseMoney;
+import static lotto.view.InputView.readWinningNumbers;
 
 import java.util.ArrayList;
 import java.util.List;
 import lotto.domain.Lotto;
 import lotto.domain.LottoTicket;
 import lotto.domain.Money;
+import lotto.domain.WinningNumbers;
 import lotto.util.RandomNumbersGenerator;
 
 public class LottoController {
@@ -18,6 +21,7 @@ public class LottoController {
         int amount = readPurchaseMoney();
         Money money = new Money(amount);
         LottoTicket lottoTicket = purchaseLottos(money);
+        WinningNumbers winningNumbers = createWinningNumbers();
     }
 
     private LottoTicket purchaseLottos(Money money) {
@@ -37,5 +41,12 @@ public class LottoController {
     private Lotto issueLotto() {
         List<Integer> lottoNumbers = RandomNumbersGenerator.generate();
         return new Lotto(lottoNumbers);
+    }
+
+    private WinningNumbers createWinningNumbers() {
+        Lotto winningLotto = new Lotto(readWinningNumbers());
+        int bonusNumber = readBonusNumber();
+
+        return new WinningNumbers(winningLotto, bonusNumber);
     }
 }
