@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class LottoTicket {
@@ -7,7 +8,7 @@ public class LottoTicket {
 
     private LottoTicket(List<Lotto> lottos) {
         validate(lottos);
-        this.lottos = lottos;
+        this.lottos = new ArrayList<>(lottos);
     }
 
     public static LottoTicket of(List<Lotto> lottos) {
