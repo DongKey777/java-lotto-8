@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-class WinningNumbersTest {
+class WinningLottoTest {
 
     @DisplayName("보너스 번호가 당첨 번호와 중복되지 않으면 정상 생성")
     @ParameterizedTest
@@ -17,7 +17,7 @@ class WinningNumbersTest {
     void 중복_아니면_정상_생성(int bonusNumber) {
         Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
 
-        assertThatCode(() -> new WinningNumbers(winningLotto, bonusNumber))
+        assertThatCode(() -> new WinningLotto(winningLotto, bonusNumber))
                 .doesNotThrowAnyException();
     }
 
@@ -26,7 +26,7 @@ class WinningNumbersTest {
     void 보너스_중복_예외() {
         Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
 
-        assertThatThrownBy(() -> new WinningNumbers(winningLotto, 6))
+        assertThatThrownBy(() -> new WinningLotto(winningLotto, 6))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("[ERROR]")
                 .hasMessageContaining("중복");
@@ -38,7 +38,7 @@ class WinningNumbersTest {
     void 모든_당첨번호_중복_예외(int bonusNumber) {
         Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
 
-        assertThatThrownBy(() -> new WinningNumbers(winningLotto, bonusNumber))
+        assertThatThrownBy(() -> new WinningLotto(winningLotto, bonusNumber))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("중복");
     }
