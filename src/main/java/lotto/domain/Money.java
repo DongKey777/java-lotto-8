@@ -12,6 +12,10 @@ public class Money {
         return amount / 1000;
     }
 
+    public int getAmount() {
+        return amount;
+    }
+
     private void validateAmount(int amount) {
         validateMinimumAmount(amount);
         validateUnit(amount);
@@ -27,9 +31,5 @@ public class Money {
         if (amount % 1000 != 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 천원 단위여야 합니다.");
         }
-    }
-
-    public int getAmount() {
-        return amount;
     }
 }
