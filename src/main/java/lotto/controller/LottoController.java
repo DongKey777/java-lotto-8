@@ -22,12 +22,12 @@ public class LottoController {
     }
 
     public void run() {
-        Money money = new Money(readPurchaseMoney());
+        Money money = inputMoney();
         LottoTicket lottoTicket = lottoService.issueLottoTicket(money);
 
         printPurchasedLottos(lottoTicket);
 
-        WinningNumbers winningNumbers = createWinningNumbers();
+        WinningNumbers winningNumbers = inputWinningNumbers();
 
         LottoResult lottoResult = lottoTicket.checkWinning(winningNumbers, money.getAmount());
 
@@ -37,11 +37,26 @@ public class LottoController {
         OutputView.printWinningStatistics(rankCounts, profit);
     }
 
-    private WinningNumbers createWinningNumbers() {
-        Lotto winningLotto = new Lotto(readWinningNumbers());
-        int bonusNumber = readBonusNumber();
+    private Money inputMoney() {
+        while (true) {
+            try {
+                return new Money(readPurchaseMoney());
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
 
-        return new WinningNumbers(winningLotto, bonusNumber);
+    private WinningNumbers inputWinningNumbers() {
+        while (true) {
+            try {
+                Lotto winningLotto = new Lotto(readWinningNumbers());
+                int bonusNumber = readBonusNumber();
+                return new WinningNumbers(winningLotto, bonusNumber);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     private void printPurchasedLottos(LottoTicket lottoTicket) {
