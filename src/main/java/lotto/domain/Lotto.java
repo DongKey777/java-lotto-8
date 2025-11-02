@@ -56,10 +56,10 @@ public class Lotto {
     }
 
     private void validateNumbersRange(List<Integer> numbers) {
-        List<Integer> filteredNumbers = numbers.stream()
-                .filter(number -> number > MAX_NUMBER || number < MIN_NUMBER)
-                .toList();
-        if (!filteredNumbers.isEmpty()) {
+        boolean hasInvalidNumber = numbers.stream()
+                .anyMatch(number -> number > MAX_NUMBER || number < MIN_NUMBER);
+
+        if (hasInvalidNumber) {
             throw new IllegalArgumentException(INVALID_LOTTO_RANGE);
         }
     }

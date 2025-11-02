@@ -1,6 +1,5 @@
 package lotto.domain;
 
-import static lotto.constants.ErrorMessage.INVALID_INPUT_NUMBER;
 import static lotto.constants.ErrorMessage.INVALID_MINIMUM_AMOUNT;
 import static lotto.constants.ErrorMessage.INVALID_MONEY_UNIT;
 import static lotto.constants.ErrorMessage.INVALID_POSITIVE_NUMBER;
