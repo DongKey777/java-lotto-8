@@ -1,9 +1,7 @@
 package lotto.domain;
 
 import java.util.ArrayList;
-import java.util.EnumMap;
 import java.util.List;
-import java.util.Map;
 
 public class LottoTicket {
     private final List<Lotto> lottos;
@@ -15,17 +13,6 @@ public class LottoTicket {
 
     public static LottoTicket of(List<Lotto> lottos) {
         return new LottoTicket(lottos);
-    }
-
-    public LottoResult checkWinning(WinningNumbers winningNumbers, int purchaseAmount) {
-        Map<Rank, Integer> rankCounts = new EnumMap<>(Rank.class);
-
-        lottos.forEach(lotto -> {
-            Rank rank = winningNumbers.checkRank(lotto);
-            rankCounts.put(rank, rankCounts.getOrDefault(rank, 0) + 1);
-        });
-
-        return new LottoResult(rankCounts, purchaseAmount);
     }
 
     public List<Lotto> getLottos() {

@@ -12,14 +12,17 @@ import lotto.domain.Money;
 import lotto.domain.Profit;
 import lotto.domain.WinningNumbers;
 import lotto.dto.LottoRankCount;
+import lotto.service.LottoMatchService;
 import lotto.service.LottoService;
 import lotto.view.OutputView;
 
 public class LottoController {
     private final LottoService lottoService;
+    private final LottoMatchService lottoMatchService;
 
-    public LottoController(LottoService lottoService) {
+    public LottoController(LottoService lottoService, LottoMatchService lottoMatchService) {
         this.lottoService = lottoService;
+        this.lottoMatchService = lottoMatchService;
     }
 
     public void run() {
@@ -30,7 +33,7 @@ public class LottoController {
 
         WinningNumbers winningNumbers = inputWinningNumbers();
 
-        LottoResult lottoResult = lottoTicket.checkWinning(winningNumbers, money.getAmount());
+        LottoResult lottoResult = lottoMatchService.match(lottoTicket, winningNumbers, money.getAmount());
 
         List<LottoRankCount> rankCounts = lottoService.createLottoRankCounts(lottoResult);
         Profit profit = lottoResult.calculateProfit();
