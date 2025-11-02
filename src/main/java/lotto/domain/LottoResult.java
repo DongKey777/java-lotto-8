@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import java.util.EnumMap;
 import java.util.Map;
 
 public class LottoResult {
@@ -19,5 +20,13 @@ public class LottoResult {
             totalPrize += rank.getPrize() * count;
         }
         return totalPrize;
+    }
+
+    public double calculateProfit() {
+        return (double) getTotalPrize() / purchaseAmount * 100;
+    }
+
+    public Map<Rank, Integer> getRankCounts() {
+        return new EnumMap<>(lottoResult);
     }
 }

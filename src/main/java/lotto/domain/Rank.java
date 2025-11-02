@@ -1,5 +1,8 @@
 package lotto.domain;
 
+import java.util.Arrays;
+import java.util.List;
+
 public enum Rank {
     FIRST(6, false, 2_000_000_000),
     SECOND(5, true, 30_000_000),
@@ -35,6 +38,10 @@ public enum Rank {
             return FIFTH;
         }
         return NONE;
+    }
+
+    public static List<Rank> getWinningRanks() {
+        return Arrays.asList(FIFTH, FOURTH, THIRD, SECOND, FIRST);
     }
 
     public int getMatchCount() {

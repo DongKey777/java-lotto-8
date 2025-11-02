@@ -2,6 +2,7 @@ package lotto.view;
 
 import java.util.List;
 import java.util.stream.Collectors;
+import lotto.domain.LottoRankCount;
 
 public class OutputView {
 
@@ -11,5 +12,27 @@ public class OutputView {
                 .collect(Collectors.joining(", ", "[", "]"));
 
         System.out.println(formattedNumbers);
+    }
+
+    public static void printWinningStatistics(List<LottoRankCount> lottoRankCounts, double profit) {
+        System.out.println();
+        System.out.println("당첨 통계");
+        System.out.println("---");
+
+        for (LottoRankCount rankCount : lottoRankCounts) {
+            printRankCount(rankCount);
+        }
+
+        System.out.println("총 수익률은 " + String.format("%.1f", profit) + "%입니다.");
+    }
+
+    private static void printRankCount(LottoRankCount rankCount) {
+        String bonusText = rankCount.hasBonus() ? ", 보너스 볼 일치 " : " ";
+        System.out.printf("%d개 일치%s(%,d원) - %d개%n",
+                rankCount.getMatchCount(),
+                bonusText,
+                rankCount.getPrize(),
+                rankCount.getCount()
+        );
     }
 }

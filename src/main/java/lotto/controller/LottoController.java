@@ -6,10 +6,14 @@ import static lotto.view.InputView.readWinningNumbers;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 import lotto.domain.Lotto;
+import lotto.domain.LottoRankCount;
 import lotto.domain.LottoResult;
 import lotto.domain.LottoTicket;
 import lotto.domain.Money;
+import lotto.domain.Rank;
 import lotto.domain.WinningNumbers;
 import lotto.util.RandomNumbersGenerator;
 import lotto.view.OutputView;
@@ -22,10 +26,18 @@ public class LottoController {
     public void run() {
         int amount = readPurchaseMoney();
         Money money = new Money(amount);
+
         LottoTicket lottoTicket = purchaseLottos(money);
         printPurchasedLottos(lottoTicket);
+
         WinningNumbers winningNumbers = createWinningNumbers();
+
         LottoResult lottoResult = lottoTicket.checkWinning(winningNumbers, money.getAmount());
+
+        List<LottoRankCount> rankCounts = createLottoRankCounts(lottoResult);
+        double profit = lottoResult.calculateProfit();
+
+        OutputView.printWinningStatistics(rankCounts, profit);
     }
 
     private LottoTicket purchaseLottos(Money money) {
@@ -58,5 +70,18 @@ public class LottoController {
         for (Lotto lotto : lottoTicket.getLottos()) {
             OutputView.printLotto(lotto.getNumbers());
         }
+    }
+
+    private List<LottoRankCount> createLottoRankCounts(LottoResult lottoResult) {
+        Map<Rank, Integer> rankCounts = lottoResult.getRankCounts();
+
+        return Rank.getWinningRanks().stream()
+                .map(rank -> new LottoRankCount(
+                        rank.getMatchCount(),
+                        rank.hasBonus(),
+                        rank.getPrize(),
+                        rankCounts.getOrDefault(rank, 0)
+                ))
+                .collect(Collectors.toList());
     }
 }
