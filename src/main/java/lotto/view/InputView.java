@@ -18,24 +18,41 @@ public class InputView {
         System.out.println(REQUEST_PURCHASE_MONEY);
         String input = readLine();
         validateInput(input);
-        return parseAmount(input);
+        return parseToInt(input);
     }
 
     public static List<Integer> readWinningNumbers() {
         System.out.println(REQUEST_WINNING_NUMBERS);
         String input = readLine();
         validateInput(input);
-        return parseWinningNumbers(input);
+        return parseToIntList(input);
     }
 
     public static int readBonusNumber() {
         System.out.println(REQUEST_BONUS_NUMBER);
         String input = readLine();
         validateInput(input);
-        return parseAmount(input);
+        return parseToInt(input);
     }
 
-    private static List<Integer> parseWinningNumbers(String input) {
+    private static void validateInput(String input) {
+        validateNull(input);
+        validateEmpty(input);
+    }
+
+    private static void validateNull(String input) {
+        if (input == null) {
+            throw new IllegalArgumentException(INVALID_INPUT_NULL);
+        }
+    }
+
+    private static void validateEmpty(String input) {
+        if (input.isEmpty()) {
+            throw new IllegalArgumentException(INVALID_INPUT_EMPTY);
+        }
+    }
+
+    private static List<Integer> parseToIntList(String input) {
         try {
             return Arrays.stream(input.split(","))
                     .map(String::trim)
@@ -46,28 +63,11 @@ public class InputView {
         }
     }
 
-    private static int parseAmount(String input) {
+    private static int parseToInt(String input) {
         try {
             return Integer.parseInt(input);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(INVALID_INPUT_NUMBER);
-        }
-    }
-
-    private static void validateInput(String input) {
-        validateNullInput(input);
-        validateEmptyInput(input);
-    }
-
-    private static void validateNullInput(String input) {
-        if (input == null) {
-            throw new IllegalArgumentException(INVALID_INPUT_NULL);
-        }
-    }
-
-    private static void validateEmptyInput(String input) {
-        if (input.isEmpty()) {
-            throw new IllegalArgumentException(INVALID_INPUT_EMPTY);
         }
     }
 }

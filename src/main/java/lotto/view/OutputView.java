@@ -20,7 +20,6 @@ public class OutputView {
         String formattedNumbers = numbers.stream()
                 .map(String::valueOf)
                 .collect(Collectors.joining(", ", "[", "]"));
-
         System.out.println(formattedNumbers);
     }
 
