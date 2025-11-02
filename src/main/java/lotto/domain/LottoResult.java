@@ -10,4 +10,14 @@ public class LottoResult {
         this.lottoResult = lottoResult;
         this.purchaseAmount = purchaseAmount;
     }
+
+    public int getTotalPrize() {
+        int totalPrize = 0;
+        for (Map.Entry<Rank, Integer> entry : lottoResult.entrySet()) {
+            Rank rank = entry.getKey();
+            Integer count = entry.getValue();
+            totalPrize += rank.getPrize() * count;
+        }
+        return totalPrize;
+    }
 }
