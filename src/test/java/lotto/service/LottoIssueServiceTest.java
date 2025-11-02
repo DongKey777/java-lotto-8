@@ -1,16 +1,9 @@
 package lotto.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.EnumMap;
-import java.util.List;
-import java.util.Map;
-import lotto.domain.LottoResult;
 import lotto.domain.LottoTicket;
 import lotto.domain.Money;
-import lotto.domain.Rank;
-import lotto.dto.LottoRankCount;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -43,19 +36,5 @@ class LottoServiceTest {
         LottoTicket ticket = lottoService.issueLottoTicket(money);
 
         assertThat(ticket.getLottos().get(0).getNumbers()).hasSize(6);
-    }
-
-    @DisplayName("LottoResult를 LottoRankCount로 변환한다")
-    @Test
-    void LottoRankCounts_로_변환() {
-        Map<Rank, Integer> rankCounts = new EnumMap<>(Rank.class);
-        rankCounts.put(Rank.FIFTH, 1);
-        rankCounts.put(Rank.NONE, 7);
-        LottoResult result = new LottoResult(rankCounts, 8000);
-
-        List<LottoRankCount> lottoRankCounts = lottoService.createLottoRankCounts(result);
-
-        assertThat(lottoRankCounts).hasSize(5);
-        assertThat(lottoRankCounts.get(0).getCount()).isEqualTo(1);
     }
 }
