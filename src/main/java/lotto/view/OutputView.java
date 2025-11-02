@@ -6,6 +6,10 @@ import lotto.dto.LottoRankCount;
 
 public class OutputView {
 
+    public static void printIssueLottoCount(int count) {
+        System.out.println("\n" + count + "개를 구매했습니다.");
+    }
+
     public static void printLotto(List<Integer> numbers) {
         String formattedNumbers = numbers.stream()
                 .map(String::valueOf)
@@ -15,8 +19,7 @@ public class OutputView {
     }
 
     public static void printWinningStatistics(List<LottoRankCount> lottoRankCounts, double profit) {
-        System.out.println();
-        System.out.println("당첨 통계");
+        System.out.println("\n당첨 통계");
         System.out.println("---");
 
         for (LottoRankCount rankCount : lottoRankCounts) {

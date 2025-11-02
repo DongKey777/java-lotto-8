@@ -27,7 +27,9 @@ public class LottoController {
         int amount = readPurchaseMoney();
         Money money = new Money(amount);
 
-        LottoTicket lottoTicket = purchaseLottos(money);
+        LottoTicket lottoTicket = issueLottoTicket(money);
+
+        OutputView.printIssueLottoCount(lottoTicket.getLottoCount());
         printPurchasedLottos(lottoTicket);
 
         WinningNumbers winningNumbers = createWinningNumbers();
@@ -40,7 +42,7 @@ public class LottoController {
         OutputView.printWinningStatistics(rankCounts, profit);
     }
 
-    private LottoTicket purchaseLottos(Money money) {
+    private LottoTicket issueLottoTicket(Money money) {
         int lottoCount = money.calculateLottoCount();
         List<Lotto> lottos = issueLottos(lottoCount);
         return LottoTicket.of(lottos);

@@ -17,12 +17,6 @@ public class LottoTicket {
         return new LottoTicket(lottos);
     }
 
-    private void validate(List<Lotto> lottos) {
-        if (lottos == null || lottos.isEmpty()) {
-            throw new IllegalArgumentException("[ERROR] 로또를 1개 이상 구매해야 합니다.");
-        }
-    }
-
     public LottoResult checkWinning(WinningNumbers winningNumbers, int purchaseAmount) {
         Map<Rank, Integer> rankCounts = new EnumMap<>(Rank.class);
 
@@ -36,5 +30,15 @@ public class LottoTicket {
 
     public List<Lotto> getLottos() {
         return new ArrayList<>(lottos);
+    }
+
+    public int getLottoCount() {
+        return lottos.size();
+    }
+
+    private void validate(List<Lotto> lottos) {
+        if (lottos == null || lottos.isEmpty()) {
+            throw new IllegalArgumentException("[ERROR] 로또를 1개 이상 구매해야 합니다.");
+        }
     }
 }
