@@ -16,8 +16,9 @@ class LottoResultTest {
         rankCounts.put(Rank.FIFTH, 1);
 
         LottoResult result = new LottoResult(rankCounts, 8000);
+        Profit profit = result.calculateProfit();
 
-        assertThat(result.calculateProfit()).isEqualTo(62.5);
+        assertThat(profit.getRate()).isEqualTo(62.5);
     }
 
     @DisplayName("모두 낙첨이면 수익률은 0이다")
