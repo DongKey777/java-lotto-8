@@ -16,9 +16,9 @@ public class LottoResult {
         return Profit.of(getTotalPrize(), purchaseAmount);
     }
 
-    private int getTotalPrize() {
+    private long getTotalPrize() {
         return lottoResult.entrySet().stream()
-                .mapToInt(entry -> entry.getKey().getPrize() * entry.getValue())
+                .mapToLong(entry -> (long) entry.getKey().getPrize() * entry.getValue())
                 .sum();
     }
 

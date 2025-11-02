@@ -4,6 +4,7 @@ import static camp.nextstep.edu.missionutils.Console.readLine;
 import static lotto.constants.ErrorMessage.INVALID_INPUT_EMPTY;
 import static lotto.constants.ErrorMessage.INVALID_INPUT_NULL;
 import static lotto.constants.ErrorMessage.INVALID_INPUT_NUMBER;
+import static lotto.constants.ErrorMessage.INVALID_NUMBER_RANGE;
 
 import java.util.Arrays;
 import java.util.List;
@@ -67,7 +68,14 @@ public class InputView {
         try {
             return Integer.parseInt(input);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(INVALID_INPUT_NUMBER);
+            throw createNumberFormatException(input);
         }
+    }
+
+    private static IllegalArgumentException createNumberFormatException(String input) {
+        if (input.matches("-?\\d+")) {
+            return new IllegalArgumentException(INVALID_NUMBER_RANGE);
+        }
+        return new IllegalArgumentException(INVALID_INPUT_NUMBER);
     }
 }

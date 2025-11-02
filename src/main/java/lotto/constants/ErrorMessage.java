@@ -16,6 +16,7 @@ public class ErrorMessage {
     public static final String INVALID_INPUT_EMPTY = "[ERROR] 입력은 빈 문자열이 될 수 없습니다.";
     public static final String INVALID_INPUT_NUMBER = "[ERROR] 숫자를 입력해야 합니다.";
     public static final String INVALID_POSITIVE_NUMBER = "[ERROR] 양수를 입력해야 합니다.";
+    public static final String INVALID_NUMBER_RANGE = "[ERROR] 입력 범위를 초과했습니다.";
 
 
     public static final String INVALID_LOTTO_TICKET = "[ERROR] 로또를 1개 이상 구매해야 합니다.";
