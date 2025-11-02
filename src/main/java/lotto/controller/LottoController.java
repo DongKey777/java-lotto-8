@@ -12,8 +12,8 @@ import lotto.domain.Money;
 import lotto.domain.Profit;
 import lotto.domain.WinningNumbers;
 import lotto.dto.LottoRankCount;
-import lotto.service.LottoMatchService;
 import lotto.service.LottoIssueService;
+import lotto.service.LottoMatchService;
 import lotto.view.OutputView;
 
 public class LottoController {

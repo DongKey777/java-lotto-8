@@ -1,8 +1,8 @@
 package lotto;
 
 import lotto.controller.LottoController;
-import lotto.service.LottoMatchService;
 import lotto.service.LottoIssueService;
+import lotto.service.LottoMatchService;
 
 public class Application {
     public static void main(String[] args) {
