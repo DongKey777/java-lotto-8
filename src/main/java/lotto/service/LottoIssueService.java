@@ -8,7 +8,7 @@ import lotto.domain.LottoTicket;
 import lotto.domain.Money;
 import lotto.util.RandomNumbersGenerator;
 
-public class LottoService {
+public class LottoIssueService {
 
     public LottoTicket issueLottoTicket(Money money) {
         int lottoCount = money.calculateLottoCount();

@@ -13,21 +13,21 @@ import lotto.domain.Profit;
 import lotto.domain.WinningNumbers;
 import lotto.dto.LottoRankCount;
 import lotto.service.LottoMatchService;
-import lotto.service.LottoService;
+import lotto.service.LottoIssueService;
 import lotto.view.OutputView;
 
 public class LottoController {
-    private final LottoService lottoService;
+    private final LottoIssueService lottoIssueService;
     private final LottoMatchService lottoMatchService;
 
-    public LottoController(LottoService lottoService, LottoMatchService lottoMatchService) {
-        this.lottoService = lottoService;
+    public LottoController(LottoIssueService lottoIssueService, LottoMatchService lottoMatchService) {
+        this.lottoIssueService = lottoIssueService;
         this.lottoMatchService = lottoMatchService;
     }
 
     public void run() {
         Money money = inputMoney();
-        LottoTicket lottoTicket = lottoService.issueLottoTicket(money);
+        LottoTicket lottoTicket = lottoIssueService.issueLottoTicket(money);
 
         printPurchasedLottos(lottoTicket);
 
@@ -35,7 +35,7 @@ public class LottoController {
 
         LottoResult lottoResult = lottoMatchService.match(lottoTicket, winningNumbers, money.getAmount());
 
-        List<LottoRankCount> rankCounts = lottoService.createLottoRankCounts(lottoResult);
+        List<LottoRankCount> rankCounts = LottoRankCount.from(lottoResult.getRankCounts());
         Profit profit = lottoResult.calculateProfit();
 
         OutputView.printWinningStatistics(rankCounts, profit.getRate());

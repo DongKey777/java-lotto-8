@@ -9,9 +9,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-class LottoServiceTest {
+class LottoIssueServiceTest {
 
-    private final LottoService lottoService = new LottoService();
+    private final LottoIssueService lottoIssueService = new LottoIssueService();
 
     @DisplayName("금액에 맞는 개수로 로또 티켓을 발행한다")
     @ParameterizedTest
@@ -23,7 +23,7 @@ class LottoServiceTest {
     void 로또_티켓_발행(int amount, int expectedCount) {
         Money money = new Money(amount);
 
-        LottoTicket ticket = lottoService.issueLottoTicket(money);
+        LottoTicket ticket = lottoIssueService.issueLottoTicket(money);
 
         assertThat(ticket.getLottoCount()).isEqualTo(expectedCount);
     }
@@ -33,7 +33,7 @@ class LottoServiceTest {
     void 발행된_로또_번호_개수() {
         Money money = new Money(1000);
 
-        LottoTicket ticket = lottoService.issueLottoTicket(money);
+        LottoTicket ticket = lottoIssueService.issueLottoTicket(money);
 
         assertThat(ticket.getLottos().get(0).getNumbers()).hasSize(6);
     }
