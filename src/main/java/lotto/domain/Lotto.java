@@ -28,4 +28,8 @@ public class Lotto {
                 .filter(lotto::contains)
                 .count();
     }
+
+    public List<Integer> getNumbers() {
+        return new ArrayList<>(numbers);
+    }
 }

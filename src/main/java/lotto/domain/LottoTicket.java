@@ -33,4 +33,8 @@ public class LottoTicket {
 
         return new LottoResult(rankCounts, purchaseAmount);
     }
+
+    public List<Lotto> getLottos() {
+        return new ArrayList<>(lottos);
+    }
 }
