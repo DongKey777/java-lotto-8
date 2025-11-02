@@ -14,12 +14,6 @@ import lotto.util.RandomNumbersGenerator;
 
 public class LottoService {
 
-    public LottoTicket issueLottoTicket(Money money) {
-        int lottoCount = money.calculateLottoCount();
-        List<Lotto> lottos = issueLottos(lottoCount);
-        return LottoTicket.of(lottos);
-    }
-
     public List<LottoRankCount> createLottoRankCounts(LottoResult lottoResult) {
         Map<Rank, Integer> rankCounts = lottoResult.getRankCounts();
 
@@ -33,6 +27,12 @@ public class LottoService {
                 .collect(Collectors.toList());
     }
 
+    public LottoTicket issueLottoTicket(Money money) {
+        int lottoCount = money.calculateLottoCount();
+        List<Lotto> lottos = issueLottos(lottoCount);
+        return LottoTicket.of(lottos);
+    }
+
     private List<Lotto> issueLottos(int count) {
         return IntStream.range(0, count)
                 .mapToObj(i -> issueLotto())
@@ -43,5 +43,4 @@ public class LottoService {
         List<Integer> lottoNumbers = RandomNumbersGenerator.generate();
         return new Lotto(lottoNumbers);
     }
-
 }

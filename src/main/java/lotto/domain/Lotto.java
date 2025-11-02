@@ -1,5 +1,8 @@
 package lotto.domain;
 
+import static lotto.constants.ErrorMessage.DUPLICATE_LOTTO_NUMBERS;
+import static lotto.constants.ErrorMessage.INVALID_LOTTO_COUNT;
+import static lotto.constants.ErrorMessage.INVALID_LOTTO_RANGE;
 import static lotto.constants.LottoNumbers.COUNT;
 import static lotto.constants.LottoNumbers.MAX_NUMBER;
 import static lotto.constants.LottoNumbers.MIN_NUMBER;
@@ -41,14 +44,14 @@ public class Lotto {
 
     private void validateNumbersCount(List<Integer> numbers) {
         if (numbers.size() != COUNT) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+            throw new IllegalArgumentException(INVALID_LOTTO_COUNT);
         }
     }
 
     private void validateDuplicateNumbers(List<Integer> numbers) {
         Set<Integer> countNumbers = new HashSet<>(numbers);
         if (countNumbers.size() != numbers.size()) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
+            throw new IllegalArgumentException(DUPLICATE_LOTTO_NUMBERS);
         }
     }
 
@@ -58,7 +61,7 @@ public class Lotto {
                 .toList();
 
         if (!filteredNumbers.isEmpty()) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+            throw new IllegalArgumentException(INVALID_LOTTO_RANGE);
         }
     }
 }

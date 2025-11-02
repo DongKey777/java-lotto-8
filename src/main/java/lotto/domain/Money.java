@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import static lotto.constants.ErrorMessage.INVALID_MINIMUM_AMOUNT;
+import static lotto.constants.ErrorMessage.INVALID_MONEY_UNIT;
 import static lotto.constants.LottoPrice.MINIMUM_AMOUNT;
 import static lotto.constants.LottoPrice.PRICE;
 
@@ -26,13 +28,13 @@ public class Money {
 
     private void validateMinimumAmount(int amount) {
         if (amount < MINIMUM_AMOUNT) {
-            throw new IllegalArgumentException("[ERROR] 최소 천원 이상의 금액이 필요합니다.");
+            throw new IllegalArgumentException(INVALID_MINIMUM_AMOUNT);
         }
     }
 
     private void validateUnit(int amount) {
         if (amount % PRICE != 0) {
-            throw new IllegalArgumentException("[ERROR] 구입 금액은 천원 단위여야 합니다.");
+            throw new IllegalArgumentException(INVALID_MONEY_UNIT);
         }
     }
 }

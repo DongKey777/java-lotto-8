@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import static lotto.constants.ErrorMessage.INVALID_LOTTO_TICKET;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,7 +27,7 @@ public class LottoTicket {
 
     private void validate(List<Lotto> lottos) {
         if (lottos == null || lottos.isEmpty()) {
-            throw new IllegalArgumentException("[ERROR] 로또를 1개 이상 구매해야 합니다.");
+            throw new IllegalArgumentException(INVALID_LOTTO_TICKET);
         }
     }
 }
