@@ -10,7 +10,6 @@ public class OutputView {
     public static final String PROFIT_RATE = "총 수익률은 %.1f%%입니다.";
     public static final String RANK_COUNT = "%d개 일치%s(%,d원) - %d개";
     public static final String BONUS_MATCH = ", 보너스 볼 일치 ";
-    public static final String NO_BONUS = " ";
 
     public static void printIssueLottoCount(int count) {
         System.out.printf(PURCHASE_COUNT + "%n", count);
@@ -30,7 +29,7 @@ public class OutputView {
     }
 
     private static void printRankCount(LottoRankCount rankCount) {
-        String bonusText = rankCount.hasBonus() ? BONUS_MATCH : NO_BONUS;
+        String bonusText = rankCount.hasBonus() ? BONUS_MATCH : " ";
         System.out.printf(RANK_COUNT + "%n",
                 rankCount.getMatchCount(),
                 bonusText,

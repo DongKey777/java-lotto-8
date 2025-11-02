@@ -59,7 +59,6 @@ public class Lotto {
         List<Integer> filteredNumbers = numbers.stream()
                 .filter(number -> number > MAX_NUMBER || number < MIN_NUMBER)
                 .toList();
-
         if (!filteredNumbers.isEmpty()) {
             throw new IllegalArgumentException(INVALID_LOTTO_RANGE);
         }
