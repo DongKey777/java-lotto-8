@@ -1,6 +1,7 @@
 package lotto.constants;
 
 public class LottoNumbers {
+
     private LottoNumbers() {
     }
 
