@@ -7,6 +7,7 @@ import static lotto.view.InputView.readWinningNumbers;
 import java.util.ArrayList;
 import java.util.List;
 import lotto.domain.Lotto;
+import lotto.domain.LottoResult;
 import lotto.domain.LottoTicket;
 import lotto.domain.Money;
 import lotto.domain.WinningNumbers;
@@ -22,6 +23,7 @@ public class LottoController {
         Money money = new Money(amount);
         LottoTicket lottoTicket = purchaseLottos(money);
         WinningNumbers winningNumbers = createWinningNumbers();
+        LottoResult lottoResult = lottoTicket.checkWinning(winningNumbers, money.getAmount());
     }
 
     private LottoTicket purchaseLottos(Money money) {

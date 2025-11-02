@@ -28,4 +28,8 @@ public class Money {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 천원 단위여야 합니다.");
         }
     }
+
+    public int getAmount() {
+        return amount;
+    }
 }

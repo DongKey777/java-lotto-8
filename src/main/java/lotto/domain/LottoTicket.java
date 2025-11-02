@@ -1,7 +1,9 @@
 package lotto.domain;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 public class LottoTicket {
     private final List<Lotto> lottos;
@@ -19,5 +21,16 @@ public class LottoTicket {
         if (lottos == null || lottos.isEmpty()) {
             throw new IllegalArgumentException("[ERROR] 로또를 1개 이상 구매해야 합니다.");
         }
+    }
+
+    public LottoResult checkWinning(WinningNumbers winningNumbers, int purchaseAmount) {
+        Map<Rank, Integer> rankCounts = new EnumMap<>(Rank.class);
+
+        for (Lotto lotto : lottos) {
+            Rank rank = winningNumbers.checkRank(lotto);
+            rankCounts.put(rank, rankCounts.getOrDefault(rank, 0) + 1);
+        }
+
+        return new LottoResult(rankCounts, purchaseAmount);
     }
 }
