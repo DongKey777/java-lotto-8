@@ -1,7 +1,9 @@
 package lotto.domain;
 
+import static lotto.constants.ErrorMessage.INVALID_INPUT_NUMBER;
 import static lotto.constants.ErrorMessage.INVALID_MINIMUM_AMOUNT;
 import static lotto.constants.ErrorMessage.INVALID_MONEY_UNIT;
+import static lotto.constants.ErrorMessage.INVALID_POSITIVE_NUMBER;
 import static lotto.constants.LottoPrice.MINIMUM_AMOUNT;
 import static lotto.constants.LottoPrice.PRICE;
 
@@ -22,8 +24,15 @@ public class Money {
     }
 
     private void validateAmount(int amount) {
+        validatePositive(amount);
         validateMinimumAmount(amount);
         validateUnit(amount);
+    }
+
+    private void validatePositive(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException(INVALID_POSITIVE_NUMBER);
+        }
     }
 
     private void validateMinimumAmount(int amount) {
@@ -37,4 +46,5 @@ public class Money {
             throw new IllegalArgumentException(INVALID_MONEY_UNIT);
         }
     }
+
 }

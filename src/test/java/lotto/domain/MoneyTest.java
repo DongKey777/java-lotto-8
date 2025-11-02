@@ -41,4 +41,12 @@ class MoneyTest {
         Money money = new Money(5000);
         assertThat(money.calculateLottoCount()).isEqualTo(5);
     }
+
+    @DisplayName("음수 금액 예외 발생")
+    @Test
+    void 음수_금액_예외() {
+        assertThatThrownBy(() -> new Money(-1000))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("[ERROR]");
+    }
 }
