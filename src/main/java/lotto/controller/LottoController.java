@@ -9,6 +9,7 @@ import lotto.domain.Lotto;
 import lotto.domain.LottoResult;
 import lotto.domain.LottoTicket;
 import lotto.domain.Money;
+import lotto.domain.Profit;
 import lotto.domain.WinningNumbers;
 import lotto.dto.LottoRankCount;
 import lotto.service.LottoService;
@@ -32,9 +33,9 @@ public class LottoController {
         LottoResult lottoResult = lottoTicket.checkWinning(winningNumbers, money.getAmount());
 
         List<LottoRankCount> rankCounts = lottoService.createLottoRankCounts(lottoResult);
-        double profit = lottoResult.calculateProfit();
+        Profit profit = lottoResult.calculateProfit();
 
-        OutputView.printWinningStatistics(rankCounts, profit);
+        OutputView.printWinningStatistics(rankCounts, profit.getRate());
     }
 
     private Money inputMoney() {

@@ -12,14 +12,14 @@ public class LottoResult {
         this.purchaseAmount = purchaseAmount;
     }
 
-    public int getTotalPrize() {
+    public Profit calculateProfit() {
+        return Profit.of(getTotalPrize(), purchaseAmount);
+    }
+
+    private int getTotalPrize() {
         return lottoResult.entrySet().stream()
                 .mapToInt(entry -> entry.getKey().getPrize() * entry.getValue())
                 .sum();
-    }
-
-    public double calculateProfit() {
-        return (double) getTotalPrize() / purchaseAmount * 100;
     }
 
     public Map<Rank, Integer> getRankCounts() {

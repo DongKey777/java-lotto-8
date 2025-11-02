@@ -9,18 +9,6 @@ import org.junit.jupiter.api.Test;
 
 class LottoResultTest {
 
-    @DisplayName("총 상금을 계산한다")
-    @Test
-    void 총상금_계산() {
-        Map<Rank, Integer> rankCounts = new EnumMap<>(Rank.class);
-        rankCounts.put(Rank.FIFTH, 2);
-        rankCounts.put(Rank.FOURTH, 1);
-
-        LottoResult result = new LottoResult(rankCounts, 8000);
-
-        assertThat(result.getTotalPrize()).isEqualTo(60_000);
-    }
-
     @DisplayName("수익률을 계산한다")
     @Test
     void 수익률_계산() {
@@ -39,8 +27,8 @@ class LottoResultTest {
         rankCounts.put(Rank.NONE, 8);
 
         LottoResult result = new LottoResult(rankCounts, 8000);
+        Profit profit = result.calculateProfit();
 
-        assertThat(result.getTotalPrize()).isEqualTo(0);
-        assertThat(result.calculateProfit()).isEqualTo(0.0);
+        assertThat(profit.getRate()).isEqualTo(0.0);
     }
 }
