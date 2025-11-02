@@ -9,7 +9,7 @@ import java.util.List;
 import lotto.domain.Lotto;
 import lotto.domain.LottoTicket;
 import lotto.domain.Money;
-import lotto.domain.WinningLotto;
+import lotto.domain.WinningNumbers;
 import lotto.util.RandomNumbersGenerator;
 
 public class LottoController {
@@ -21,7 +21,7 @@ public class LottoController {
         int amount = readPurchaseMoney();
         Money money = new Money(amount);
         LottoTicket lottoTicket = purchaseLottos(money);
-        WinningLotto winningNumbers = createWinningNumbers();
+        WinningNumbers winningNumbers = createWinningNumbers();
     }
 
     private LottoTicket purchaseLottos(Money money) {
@@ -43,10 +43,10 @@ public class LottoController {
         return new Lotto(lottoNumbers);
     }
 
-    private WinningLotto createWinningNumbers() {
+    private WinningNumbers createWinningNumbers() {
         Lotto winningLotto = new Lotto(readWinningNumbers());
         int bonusNumber = readBonusNumber();
 
-        return new WinningLotto(winningLotto, bonusNumber);
+        return new WinningNumbers(winningLotto, bonusNumber);
     }
 }
