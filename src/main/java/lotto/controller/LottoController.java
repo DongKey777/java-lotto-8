@@ -12,6 +12,7 @@ import lotto.domain.LottoTicket;
 import lotto.domain.Money;
 import lotto.domain.WinningNumbers;
 import lotto.util.RandomNumbersGenerator;
+import lotto.view.OutputView;
 
 public class LottoController {
 
@@ -22,6 +23,7 @@ public class LottoController {
         int amount = readPurchaseMoney();
         Money money = new Money(amount);
         LottoTicket lottoTicket = purchaseLottos(money);
+        printPurchasedLottos(lottoTicket);
         WinningNumbers winningNumbers = createWinningNumbers();
         LottoResult lottoResult = lottoTicket.checkWinning(winningNumbers, money.getAmount());
     }
@@ -50,5 +52,11 @@ public class LottoController {
         int bonusNumber = readBonusNumber();
 
         return new WinningNumbers(winningLotto, bonusNumber);
+    }
+
+    private void printPurchasedLottos(LottoTicket lottoTicket) {
+        for (Lotto lotto : lottoTicket.getLottos()) {
+            OutputView.printLotto(lotto.getNumbers());
+        }
     }
 }
