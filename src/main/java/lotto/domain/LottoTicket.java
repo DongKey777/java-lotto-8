@@ -20,10 +20,10 @@ public class LottoTicket {
     public LottoResult checkWinning(WinningNumbers winningNumbers, int purchaseAmount) {
         Map<Rank, Integer> rankCounts = new EnumMap<>(Rank.class);
 
-        for (Lotto lotto : lottos) {
+        lottos.forEach(lotto -> {
             Rank rank = winningNumbers.checkRank(lotto);
             rankCounts.put(rank, rankCounts.getOrDefault(rank, 0) + 1);
-        }
+        });
 
         return new LottoResult(rankCounts, purchaseAmount);
     }

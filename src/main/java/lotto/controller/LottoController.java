@@ -46,10 +46,8 @@ public class LottoController {
 
     private void printPurchasedLottos(LottoTicket lottoTicket) {
         OutputView.printIssueLottoCount(lottoTicket.getLottoCount());
-        for (Lotto lotto : lottoTicket.getLottos()) {
-            OutputView.printLotto(lotto.getNumbers());
-        }
+        lottoTicket.getLottos().stream()
+                .map(Lotto::getNumbers)
+                .forEach(OutputView::printLotto);
     }
-
-
 }

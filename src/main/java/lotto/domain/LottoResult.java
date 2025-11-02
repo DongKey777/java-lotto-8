@@ -13,13 +13,9 @@ public class LottoResult {
     }
 
     public int getTotalPrize() {
-        int totalPrize = 0;
-        for (Map.Entry<Rank, Integer> entry : lottoResult.entrySet()) {
-            Rank rank = entry.getKey();
-            Integer count = entry.getValue();
-            totalPrize += rank.getPrize() * count;
-        }
-        return totalPrize;
+        return lottoResult.entrySet().stream()
+                .mapToInt(entry -> entry.getKey().getPrize() * entry.getValue())
+                .sum();
     }
 
     public double calculateProfit() {

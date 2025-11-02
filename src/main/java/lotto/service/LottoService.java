@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import lotto.domain.Lotto;
 import lotto.domain.LottoResult;
 import lotto.domain.LottoTicket;
@@ -34,11 +35,9 @@ public class LottoService {
     }
 
     private List<Lotto> issueLottos(int count) {
-        List<Lotto> lottos = new ArrayList<>();
-        for (int i = 0; i < count; i++) {
-            lottos.add(issueLotto());
-        }
-        return lottos;
+        return IntStream.range(0, count)
+                .mapToObj(i -> issueLotto())
+                .collect(Collectors.toList());
     }
 
     private Lotto issueLotto() {

@@ -22,9 +22,7 @@ public class OutputView {
         System.out.println("\n당첨 통계");
         System.out.println("---");
 
-        for (LottoRankCount rankCount : lottoRankCounts) {
-            printRankCount(rankCount);
-        }
+        lottoRankCounts.forEach(OutputView::printRankCount);
 
         System.out.println("총 수익률은 " + String.format("%.1f", profit) + "%입니다.");
     }
